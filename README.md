@@ -1,0 +1,4 @@
+# GK007 Play Arena
+Original responsive free-play arcade, light coral-red palette. Seven fully playable games, category hub, favorites, local scores and game history, registration/login and recovery via local recovery code, account settings, about/announcements/help/privacy pages.
+This is a browser-local website: no server or multi-device account synchronization; do not use another site's password. Account secrets use salted PBKDF2-derived hashes, recovery codes are generated locally, scores are device-local. No real-money gambling, payments, deposits, withdrawals, bank or UPI information, cash rewards, or paid points.
+Open index.html or serve the directory locally; HTTPS/static deployment enables Web Crypto in all supported browsers. Static hosting can deploy from this directory with framework Other. No dependencies for runtime.
