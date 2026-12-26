@@ -19,12 +19,15 @@ start('digit-memory');
 for(let i=0;i<5;i++){let numbers=[...html().matchAll(/<span>(\d)<\/span>/g)].map(x=>x[1]);assert(numbers.length>=3);choose('hide');numbers.forEach(choose)}
 check('digit-memory',100);
 start('peg-path');
-for(let i=0;i<5;i++){let spans=[...html().matchAll(/<span class="([^"]*)">[^<]*<\/span>/g)];let target=spans.findIndex(e=>e[1]==='peg-goal')%7,col=3;assert(target>=0);for(let n=0;n<6;n++){let d=Math.sign(target-col);choose(d);col+=d}if(i<5){const cb=[...timers.values()].at(-1);assert(cb);cb();}}
+for(let i=0;i<5;i++){let spans=[...html().matchAll(/<span class="(peg-ball|peg-trail|peg-goal|)">.*?<\/span>/g)];let target=spans.findIndex(e=>e[1]==='peg-goal')%7,col=3;assert(target>=0);for(let n=0;n<6;n++){let d=Math.sign(target-col);choose(d);col+=d}if(i<5){const cb=[...timers.values()].at(-1);assert(cb);cb();}}
 check('peg-path',100);
 start('symbol-pairs');
-for(let n=0;n<5;n++){let tiles=[...html().matchAll(/data-choice="(\d)"[^>]*>([^<]+)<\/button>/g)];let pair=tiles.find((v,i)=>tiles.some((w,j)=>j>i&&w[2]===v[2]));let indices=tiles.filter(v=>v[2]===pair[2]);choose(indices[0][1]);choose(indices[1][1]);choose('check')}
+for(let n=0;n<5;n++){let tiles=[...html().matchAll(/data-choice="(\d)"[^>]*data-symbol="([^"]+)"/g)];let pair=tiles.find((v,i)=>tiles.some((w,j)=>j>i&&w[2]===v[2]));let indices=tiles.filter(v=>v[2]===pair[2]);choose(indices[0][1]);choose(indices[1][1]);choose('check')}
 check('symbol-pairs',100);
 start('flight-dash');choose('start');
 for(let l=0;l<12;l++){const lanes=[...html().matchAll(/class="flight-lane ([^"]*)"/g)];assert(lanes.length===3);const dangerous=lanes.findIndex(x=>x[1]==='danger');assert(dangerous!==-1);choose((dangerous+1)%3);for(let j=0;j<12;j++){const callback=[...timers.values()].at(-1);assert(callback);callback()}}
 check('flight-dash',120);
 assert.equal(run('games.length'),13);console.log('Game logic and score persistence passed:',tests);
+
+for(const f of ['app.js','account.js','index.html','style.css']){const content=fs.readFileSync(f,'utf8');assert(!/[\p{Extended_Pictographic}\uFE0F\u20E3]/u.test(content.replaceAll('©','')), 'Emoji character in '+f);}
+assert.equal(fs.readdirSync('art/icons').filter(x=>x.endsWith('.svg')).length,17);console.log('Emoji-free UI and 17 original image assets verified');

@@ -8,3 +8,6 @@ Colour Number Match, Dice Target, Digit Memory, Pegboard Path, Flight Dash, Symb
 
 ## Mobile lobby redesign
 Original coral-red compact lobby with player XP, interactive three-panel feature banner, announcement strip, challenge/favorite tiles, popular carousel, category hub, featured grid, original SVG art for each game, bottom navigation, and expanded profile menu. Accounts remain device-local. No gambling, payouts or money services.
+
+## Original 3D-style game icon system
+All category, score-list, and game-piece emoji have been replaced by original SVG images. 17 custom depth-shaded icons supplement the 14 original game-cover and banner illustrations; gameplay and local score rules are unchanged.

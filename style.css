@@ -90,3 +90,14 @@ footer{padding:13px 0 4px;gap:7px;margin:20px 0 0;font-size:10px;flex-wrap:wrap}
 .btn.red{background:#b94056}
 .player-strip{border-color:#e7b9c6}.announcement button{background:#b94056}
 .hero-tag{background:#8c314933}.hero .btn.white{color:#a72545}
+
+/* Original glossy, depth-shaded game images; no system emoji fonts. */
+.game-icon{display:block;object-fit:contain;width:40px;height:40px;max-width:100%;pointer-events:none;user-select:none}
+.category-icon .game-icon{width:100%;height:100%;padding:2px}
+.score-row .mini{display:grid;place-items:center;flex:none;width:42px;height:42px}
+.score-row .score-art{width:42px;height:42px;object-fit:cover;border-radius:10px}
+.board button .game-icon{width:43px;height:43px;margin:auto}
+.arcade-symbols button .game-icon{width:50px;height:50px}
+.arcade-peg .game-icon{width:24px;height:24px;margin:auto}
+.flight-icon .game-icon{width:48px;height:48px;margin:auto}
+@media(max-width:380px){.board button .game-icon{width:33px;height:33px}.arcade-symbols button .game-icon{width:42px;height:42px}}
